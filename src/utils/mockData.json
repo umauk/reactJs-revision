@@ -1,0 +1,689 @@
+[
+    {
+        "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+        "info": {
+            "id": "873313",
+            "name": "The Bihari Kitchen",
+            "cloudinaryImageId": "RX_THUMBNAIL/IMAGES/VENDOR/2024/4/20/f55abb38-1546-46c4-b83d-057ba9571906_873313.jpg",
+            "locality": "B.B.M.P South",
+            "areaName": "BTM 2nd Stage",
+            "costForTwo": "₹400 for two",
+            "cuisines": [
+                "Bihari",
+                "Snacks",
+                "Home Food"
+            ],
+            "avgRating": 4.2,
+            "parentId": "492522",
+            "avgRatingString": "4.2",
+            "totalRatingsString": "3.5K+",
+            "sla": {
+                "deliveryTime": 36,
+                "lastMileTravel": 4,
+                "serviceability": "SERVICEABLE",
+                "slaString": "30-35 mins",
+                "lastMileTravelString": "4.0 km",
+                "iconType": "ICON_TYPE_EMPTY"
+            },
+            "availability": {
+                "nextCloseTime": "2026-11-24 00:00:00",
+                "opened": true
+            },
+            "badges": {},
+            "isOpen": true,
+            "aggregatedDiscountInfoV2": {},
+            "type": "F",
+            "badgesV2": {
+                "entityBadges": {
+                    "imageBased": {},
+                    "textBased": {},
+                    "textExtendedBadges": {}
+                }
+            },
+            "orderabilityCommunication": {
+                "title": {},
+                "subTitle": {},
+                "message": {},
+                "customIcon": {},
+                "commsStyling": {}
+            },
+            "differentiatedUi": {
+                "displayType": "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+                "differentiatedUiMediaDetails": {
+                    "mediaType": "ADS_MEDIA_ENUM_IMAGE",
+                    "lottie": {},
+                    "video": {}
+                }
+            },
+            "reviewsSummary": {},
+            "displayType": "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+            "restaurantOfferPresentationInfo": {},
+            "externalRatings": {
+                "aggregatedRating": {
+                    "rating": "--"
+                }
+            },
+            "ratingsDisplayPreference": "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+            "priceComparisonComms": {}
+        },
+        "analytics": {
+            "context": "seo-data-328cb82e-108d-433e-a1ab-7719aa07ed34"
+        },
+        "cta": {
+            "link": "https://www.swiggy.com/city/bangalore/the-bihari-kitchen-b-b-m-p-south-btm-2nd-stage-rest873313",
+            "text": "RESTAURANT_MENU",
+            "type": "WEBLINK"
+        },
+        "widgetId": "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo"
+    },
+    {
+        "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+        "info": {
+            "id": "37744",
+            "name": "Punjabi Swag",
+            "cloudinaryImageId": "lpwnh9owiqabzd4khrl7",
+            "locality": "BTM Layout",
+            "areaName": "BTM Layout",
+            "costForTwo": "₹400 for two",
+            "cuisines": [
+                "North Indian",
+                "Punjabi",
+                "Fast Food",
+                "Tandoor",
+                "Biryani",
+                "Chinese",
+                "Mughlai",
+                "Desserts"
+            ],
+            "avgRating": 4,
+            "parentId": "13496",
+            "avgRatingString": "4.0",
+            "totalRatingsString": "19K+",
+            "sla": {
+                "deliveryTime": 28,
+                "lastMileTravel": 4,
+                "serviceability": "SERVICEABLE",
+                "slaString": "25-30 mins",
+                "lastMileTravelString": "4.0 km",
+                "iconType": "ICON_TYPE_EMPTY"
+            },
+            "availability": {
+                "nextCloseTime": "2026-11-22 02:00:00",
+                "opened": true
+            },
+            "badges": {},
+            "isOpen": true,
+            "aggregatedDiscountInfoV2": {},
+            "type": "F",
+            "badgesV2": {
+                "entityBadges": {
+                    "imageBased": {},
+                    "textBased": {},
+                    "textExtendedBadges": {}
+                }
+            },
+            "orderabilityCommunication": {
+                "title": {},
+                "subTitle": {},
+                "message": {},
+                "customIcon": {},
+                "commsStyling": {}
+            },
+            "differentiatedUi": {
+                "displayType": "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+                "differentiatedUiMediaDetails": {
+                    "mediaType": "ADS_MEDIA_ENUM_IMAGE",
+                    "lottie": {},
+                    "video": {}
+                }
+            },
+            "reviewsSummary": {},
+            "displayType": "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+            "restaurantOfferPresentationInfo": {},
+            "externalRatings": {
+                "aggregatedRating": {
+                    "rating": "4.1",
+                    "ratingCount": "7.9K+"
+                },
+                "source": "GOOGLE",
+                "sourceIconImageId": "v1704440323/google_ratings/rating_google_tag"
+            },
+            "ratingsDisplayPreference": "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+            "priceComparisonComms": {}
+        },
+        "analytics": {
+            "context": "seo-data-328cb82e-108d-433e-a1ab-7719aa07ed34"
+        },
+        "cta": {
+            "link": "https://www.swiggy.com/city/bangalore/punjabi-swag-btm-layout-rest37744",
+            "text": "RESTAURANT_MENU",
+            "type": "WEBLINK"
+        },
+        "widgetId": "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo"
+    },
+    {
+        "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+        "info": {
+            "id": "300642",
+            "name": "Al-Bek",
+            "cloudinaryImageId": "wyt8ymz3qwspvgvsthxr",
+            "locality": "3rd phase",
+            "areaName": "Jayanagar",
+            "costForTwo": "₹600 for two",
+            "cuisines": [
+                "Indian",
+                "Chinese"
+            ],
+            "avgRating": 4.2,
+            "parentId": "9911",
+            "avgRatingString": "4.2",
+            "totalRatingsString": "18K+",
+            "sla": {
+                "deliveryTime": 35,
+                "lastMileTravel": 4.8,
+                "serviceability": "SERVICEABLE",
+                "slaString": "30-35 mins",
+                "lastMileTravelString": "4.8 km",
+                "iconType": "ICON_TYPE_EMPTY"
+            },
+            "availability": {
+                "nextCloseTime": "2026-11-22 04:00:00",
+                "opened": true
+            },
+            "badges": {},
+            "isOpen": true,
+            "aggregatedDiscountInfoV2": {},
+            "type": "F",
+            "badgesV2": {
+                "entityBadges": {
+                    "imageBased": {},
+                    "textBased": {},
+                    "textExtendedBadges": {}
+                }
+            },
+            "orderabilityCommunication": {
+                "title": {},
+                "subTitle": {},
+                "message": {},
+                "customIcon": {},
+                "commsStyling": {}
+            },
+            "differentiatedUi": {
+                "displayType": "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+                "differentiatedUiMediaDetails": {
+                    "mediaType": "ADS_MEDIA_ENUM_IMAGE",
+                    "lottie": {},
+                    "video": {}
+                }
+            },
+            "reviewsSummary": {},
+            "displayType": "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+            "restaurantOfferPresentationInfo": {},
+            "externalRatings": {
+                "aggregatedRating": {
+                    "rating": "--"
+                }
+            },
+            "ratingsDisplayPreference": "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+            "priceComparisonComms": {}
+        },
+        "analytics": {
+            "context": "seo-data-328cb82e-108d-433e-a1ab-7719aa07ed34"
+        },
+        "cta": {
+            "link": "https://www.swiggy.com/city/bangalore/al-bek-3rd-phase-jayanagar-rest300642",
+            "text": "RESTAURANT_MENU",
+            "type": "WEBLINK"
+        },
+        "widgetId": "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo"
+    },
+    {
+        "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+        "info": {
+            "id": "728444",
+            "name": "Narmada Chain of Restaurant",
+            "cloudinaryImageId": "3bf711cdef6072ae50c099c7e353497e",
+            "locality": "2nd stage",
+            "areaName": "BTM Bangalore",
+            "costForTwo": "₹300 for two",
+            "cuisines": [
+                "Biryani",
+                "Andhra",
+                "South Indian"
+            ],
+            "avgRating": 4.3,
+            "parentId": "410569",
+            "avgRatingString": "4.3",
+            "totalRatingsString": "6.7K+",
+            "sla": {
+                "deliveryTime": 32,
+                "lastMileTravel": 5,
+                "serviceability": "SERVICEABLE",
+                "slaString": "25-30 mins",
+                "lastMileTravelString": "5.0 km",
+                "iconType": "ICON_TYPE_EMPTY"
+            },
+            "availability": {
+                "nextCloseTime": "2026-11-22 02:00:00",
+                "opened": true
+            },
+            "badges": {},
+            "isOpen": true,
+            "aggregatedDiscountInfoV2": {},
+            "type": "F",
+            "badgesV2": {
+                "entityBadges": {
+                    "imageBased": {},
+                    "textBased": {},
+                    "textExtendedBadges": {}
+                }
+            },
+            "orderabilityCommunication": {
+                "title": {},
+                "subTitle": {},
+                "message": {},
+                "customIcon": {},
+                "commsStyling": {}
+            },
+            "differentiatedUi": {
+                "displayType": "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+                "differentiatedUiMediaDetails": {
+                    "mediaType": "ADS_MEDIA_ENUM_IMAGE",
+                    "lottie": {},
+                    "video": {}
+                }
+            },
+            "reviewsSummary": {},
+            "displayType": "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+            "restaurantOfferPresentationInfo": {},
+            "externalRatings": {
+                "aggregatedRating": {
+                    "rating": "--"
+                }
+            },
+            "ratingsDisplayPreference": "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+            "priceComparisonComms": {}
+        },
+        "analytics": {
+            "context": "seo-data-328cb82e-108d-433e-a1ab-7719aa07ed34"
+        },
+        "cta": {
+            "link": "https://www.swiggy.com/city/bangalore/narmada-chain-of-restaurant-2nd-stage-btm-bangalore-rest728444",
+            "text": "RESTAURANT_MENU",
+            "type": "WEBLINK"
+        },
+        "widgetId": "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo"
+    },
+    {
+        "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+        "info": {
+            "id": "52954",
+            "name": "Faasos - Wraps, Rolls & Shawarma",
+            "cloudinaryImageId": "RX_THUMBNAIL/IMAGES/VENDOR/2024/7/28/187505ef-ab7b-4499-a90a-6acddc27ba4f_52954.JPG",
+            "locality": "Jakkasandra",
+            "areaName": "Hsr Layout 5th Sector",
+            "costForTwo": "₹200 for two",
+            "cuisines": [
+                "Wraps",
+                "rolls",
+                "Fast Food",
+                "Burger",
+                "shawarma",
+                "Rice Bowls"
+            ],
+            "avgRating": 4.3,
+            "parentId": "21809",
+            "avgRatingString": "4.3",
+            "totalRatingsString": "16K+",
+            "sla": {
+                "deliveryTime": 27,
+                "lastMileTravel": 2.2,
+                "serviceability": "SERVICEABLE",
+                "slaString": "20-25 mins",
+                "lastMileTravelString": "2.2 km",
+                "iconType": "ICON_TYPE_EMPTY"
+            },
+            "availability": {
+                "nextCloseTime": "2026-11-22 03:00:00",
+                "opened": true
+            },
+            "badges": {
+                "imageBadges": [
+                    {
+                        "imageId": "brand_cards/Badges%202026/75_Best%20in%20Rolls2026.png",
+                        "description": "Top-rated for Rolls, based on user votes."
+                    }
+                ]
+            },
+            "isOpen": true,
+            "aggregatedDiscountInfoV2": {},
+            "type": "F",
+            "badgesV2": {
+                "entityBadges": {
+                    "imageBased": {
+                        "badgeObject": [
+                            {
+                                "attributes": {
+                                    "description": "Top-rated for Rolls, based on user votes.",
+                                    "imageId": "brand_cards/Badges%202026/75_Best%20in%20Rolls2026.png",
+                                    "theme": ""
+                                }
+                            }
+                        ]
+                    },
+                    "textBased": {},
+                    "textExtendedBadges": {}
+                }
+            },
+            "orderabilityCommunication": {
+                "title": {},
+                "subTitle": {},
+                "message": {},
+                "customIcon": {},
+                "commsStyling": {}
+            },
+            "differentiatedUi": {
+                "displayType": "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+                "differentiatedUiMediaDetails": {
+                    "mediaType": "ADS_MEDIA_ENUM_IMAGE",
+                    "lottie": {},
+                    "video": {}
+                }
+            },
+            "reviewsSummary": {},
+            "displayType": "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+            "restaurantOfferPresentationInfo": {},
+            "externalRatings": {
+                "aggregatedRating": {
+                    "rating": "--"
+                }
+            },
+            "ratingsDisplayPreference": "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+            "priceComparisonComms": {}
+        },
+        "analytics": {
+            "context": "seo-data-328cb82e-108d-433e-a1ab-7719aa07ed34"
+        },
+        "cta": {
+            "link": "https://www.swiggy.com/city/bangalore/faasos-wraps-rolls-and-shawarma-jakkasandra-hsr-layout-5th-sector-rest52954",
+            "text": "RESTAURANT_MENU",
+            "type": "WEBLINK"
+        },
+        "widgetId": "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo"
+    },
+    {
+        "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+        "info": {
+            "id": "1031311",
+            "name": "Burger Singh(Big Punjabi Burgers)",
+            "cloudinaryImageId": "RX_THUMBNAIL/IMAGES/VENDOR/2025/1/25/49bb331c-3f0e-4f54-9117-2a27a98e3355_1031311.jpg",
+            "locality": "9TH MAIN ROAD 7TH SECTOR",
+            "areaName": "HSR Layout",
+            "costForTwo": "₹300 for two",
+            "cuisines": [
+                "Burgers",
+                "Snacks",
+                "Desserts",
+                "Beverages",
+                "Fast Food",
+                "American",
+                "Indian",
+                "Biryani"
+            ],
+            "avgRating": 4,
+            "parentId": "51445",
+            "avgRatingString": "4.0",
+            "totalRatingsString": "2.8K+",
+            "sla": {
+                "deliveryTime": 28,
+                "lastMileTravel": 4.4,
+                "serviceability": "SERVICEABLE",
+                "slaString": "25-30 mins",
+                "lastMileTravelString": "4.4 km",
+                "iconType": "ICON_TYPE_EMPTY"
+            },
+            "availability": {
+                "nextCloseTime": "2026-11-22 05:00:00",
+                "opened": true
+            },
+            "badges": {},
+            "isOpen": true,
+            "aggregatedDiscountInfoV2": {},
+            "type": "F",
+            "badgesV2": {
+                "entityBadges": {
+                    "imageBased": {},
+                    "textBased": {},
+                    "textExtendedBadges": {}
+                }
+            },
+            "orderabilityCommunication": {
+                "title": {},
+                "subTitle": {},
+                "message": {},
+                "customIcon": {},
+                "commsStyling": {}
+            },
+            "differentiatedUi": {
+                "displayType": "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+                "differentiatedUiMediaDetails": {
+                    "mediaType": "ADS_MEDIA_ENUM_IMAGE",
+                    "lottie": {},
+                    "video": {}
+                }
+            },
+            "reviewsSummary": {},
+            "displayType": "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+            "restaurantOfferPresentationInfo": {},
+            "externalRatings": {
+                "aggregatedRating": {
+                    "rating": "4.2",
+                    "ratingCount": "203"
+                },
+                "source": "GOOGLE",
+                "sourceIconImageId": "v1704440323/google_ratings/rating_google_tag"
+            },
+            "ratingsDisplayPreference": "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+            "priceComparisonComms": {}
+        },
+        "analytics": {
+            "context": "seo-data-328cb82e-108d-433e-a1ab-7719aa07ed34"
+        },
+        "cta": {
+            "link": "https://www.swiggy.com/city/bangalore/burger-singh-big-punjabi-burgers-9th-main-road-7th-sector-hsr-layout-rest1031311",
+            "text": "RESTAURANT_MENU",
+            "type": "WEBLINK"
+        },
+        "widgetId": "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo"
+    },
+    {
+        "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+        "info": {
+            "id": "1004721",
+            "name": "Mr Phillys American Cheeseburgers",
+            "cloudinaryImageId": "RX_THUMBNAIL/IMAGES/VENDOR/2025/2/13/c41fe099-61b1-45cd-af96-9eee8d87e119_1004721.jpg",
+            "locality": "HSR",
+            "areaName": "HSR",
+            "costForTwo": "₹500 for two",
+            "cuisines": [
+                "American",
+                "Biryani",
+                "Fast Food",
+                "Burgers",
+                "wrap",
+                "Salads"
+            ],
+            "avgRating": 4.3,
+            "parentId": "766605",
+            "avgRatingString": "4.3",
+            "totalRatingsString": "5.8K+",
+            "sla": {
+                "deliveryTime": 30,
+                "lastMileTravel": 5,
+                "serviceability": "SERVICEABLE",
+                "slaString": "25-30 mins",
+                "lastMileTravelString": "5.0 km",
+                "iconType": "ICON_TYPE_EMPTY"
+            },
+            "availability": {
+                "nextCloseTime": "2026-11-22 05:00:00",
+                "opened": true
+            },
+            "badges": {},
+            "isOpen": true,
+            "aggregatedDiscountInfoV2": {},
+            "type": "F",
+            "badgesV2": {
+                "entityBadges": {
+                    "imageBased": {},
+                    "textBased": {},
+                    "textExtendedBadges": {}
+                }
+            },
+            "orderabilityCommunication": {
+                "title": {},
+                "subTitle": {},
+                "message": {},
+                "customIcon": {},
+                "commsStyling": {}
+            },
+            "differentiatedUi": {
+                "displayType": "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+                "differentiatedUiMediaDetails": {
+                    "mediaType": "ADS_MEDIA_ENUM_IMAGE",
+                    "lottie": {},
+                    "video": {}
+                }
+            },
+            "reviewsSummary": {},
+            "displayType": "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+            "restaurantOfferPresentationInfo": {},
+            "externalRatings": {
+                "aggregatedRating": {
+                    "rating": "--"
+                }
+            },
+            "ratingsDisplayPreference": "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+            "priceComparisonComms": {}
+        },
+        "analytics": {
+            "context": "seo-data-328cb82e-108d-433e-a1ab-7719aa07ed34"
+        },
+        "cta": {
+            "link": "https://www.swiggy.com/city/bangalore/mr-phillys-american-cheeseburgers-hsr-rest1004721",
+            "text": "RESTAURANT_MENU",
+            "type": "WEBLINK"
+        },
+        "widgetId": "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo"
+    },
+    {
+        "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+        "info": {
+            "id": "65797",
+            "name": "Leon's - Burgers & Wings (Leon Grill)",
+            "cloudinaryImageId": "RX_THUMBNAIL/IMAGES/VENDOR/2024/11/14/33bfb682-d5fa-4054-9e2c-31911e34ebf6_65797.jpg",
+            "locality": "Koramangala",
+            "areaName": "Koramangala",
+            "costForTwo": "₹300 for two",
+            "cuisines": [
+                "American",
+                "Snacks",
+                "Turkish",
+                "Portuguese",
+                "Continental"
+            ],
+            "avgRating": 4.2,
+            "parentId": "371281",
+            "avgRatingString": "4.2",
+            "totalRatingsString": "61K+",
+            "sla": {
+                "deliveryTime": 30,
+                "lastMileTravel": 1.4,
+                "serviceability": "SERVICEABLE",
+                "slaString": "25-30 mins",
+                "lastMileTravelString": "1.4 km",
+                "iconType": "ICON_TYPE_EMPTY"
+            },
+            "availability": {
+                "nextCloseTime": "2026-11-22 05:00:00",
+                "opened": true
+            },
+            "badges": {
+                "imageBadges": [
+                    {
+                        "imageId": "brand_cards/Badges%202026/41_Best%20in%20Burger2026.png",
+                        "description": "Top-rated for Burger, based on user votes."
+                    },
+                    {
+                        "imageId": "brand_cards/Badges%202026/62_Best%20in%20Local%20Gems2026.png",
+                        "description": "Top-rated among Local Gems, based on user votes."
+                    }
+                ]
+            },
+            "isOpen": true,
+            "aggregatedDiscountInfoV2": {},
+            "type": "F",
+            "badgesV2": {
+                "entityBadges": {
+                    "imageBased": {
+                        "badgeObject": [
+                            {
+                                "attributes": {
+                                    "description": "Top-rated for Burger, based on user votes.",
+                                    "imageId": "brand_cards/Badges%202026/41_Best%20in%20Burger2026.png",
+                                    "theme": ""
+                                }
+                            },
+                            {
+                                "attributes": {
+                                    "description": "Top-rated among Local Gems, based on user votes.",
+                                    "imageId": "brand_cards/Badges%202026/62_Best%20in%20Local%20Gems2026.png",
+                                    "theme": ""
+                                }
+                            }
+                        ]
+                    },
+                    "textBased": {},
+                    "textExtendedBadges": {}
+                }
+            },
+            "orderabilityCommunication": {
+                "title": {},
+                "subTitle": {},
+                "message": {},
+                "customIcon": {},
+                "commsStyling": {}
+            },
+            "differentiatedUi": {
+                "displayType": "ADS_UI_DISPLAY_TYPE_ENUM_DEFAULT",
+                "differentiatedUiMediaDetails": {
+                    "mediaType": "ADS_MEDIA_ENUM_IMAGE",
+                    "lottie": {},
+                    "video": {}
+                }
+            },
+            "reviewsSummary": {},
+            "displayType": "RESTAURANT_DISPLAY_TYPE_DEFAULT",
+            "restaurantOfferPresentationInfo": {},
+            "externalRatings": {
+                "aggregatedRating": {
+                    "rating": "4.6",
+                    "ratingCount": "5.8K+"
+                },
+                "source": "GOOGLE",
+                "sourceIconImageId": "v1704440323/google_ratings/rating_google_tag"
+            },
+            "ratingsDisplayPreference": "RATINGS_DISPLAY_PREFERENCE_SHOW_SWIGGY",
+            "priceComparisonComms": {}
+        },
+        "analytics": {
+            "context": "seo-data-328cb82e-108d-433e-a1ab-7719aa07ed34"
+        },
+        "cta": {
+            "link": "https://www.swiggy.com/city/bangalore/leons-burgers-and-wings-leon-grill-koramangala-rest65797",
+            "text": "RESTAURANT_MENU",
+            "type": "WEBLINK"
+        },
+        "widgetId": "collectionV5RestaurantListWidget_SimRestoRelevance_food_seo"
+    }
+]

@@ -458,4 +458,256 @@ In this app, `key={restaurant.id}` is a good choice because each restaurant has 
 **A:** No. Keys need to be unique among siblings in the same rendered list. The same key can appear in a different list elsewhere.
 
 
+### 19-11-2026
+
+## Named exports and default exports
+
+### Q: What is an export in JavaScript?
+
+**A:** An export makes a value from one JavaScript module available for another module to import. In a React project, this lets us keep components, data, and constants in separate files and reuse them elsewhere.
+
+### Q: What is a default export?
+
+**A:** A default export marks one main value as the default value provided by a module. A module can have only one default export. The importing file can choose its own local name, and the import does not use braces.
+
+```js
+// RestaurantCard.js
+function RestaurantCard() {
+  return <div>Restaurant</div>;
+}
+
+export default RestaurantCard;
+```
+
+```js
+// Body.js
+import RestaurantCard from './RestaurantCard';
+```
+
+### Q: What is a named export?
+
+**A:** A named export exports a value by its declared name. A module can have multiple named exports. To import one, use braces and refer to the exported name (or explicitly rename it with `as`).
+
+```js
+// constants.js
+export const LOGO_URL = 'https://example.com/logo.png';
+export const APP_NAME = 'Restaurant App';
+```
+
+```js
+// HeadingComponent.js
+import { LOGO_URL, APP_NAME } from './constants';
+```
+
+### Q: What is the difference between named and default exports?
+
+**A:** A default export is the module's single default value and can be given any local name when imported. Named exports are identified by their exported names; import them in braces, matching those names or providing an explicit alias. A module can contain named exports and one default export together.
+
+### Q: Which export styles does this project use?
+
+**A:** The components such as `Body` and `RestaurantCard` use default exports. `constants.js` uses a named export for `LOGO_URL`, which is imported using braces: `import { LOGO_URL } from '../utils/constants';`.
+
+### Q: What is a concise interview answer for “What is the difference between named and default exports?”
+
+**A:** “A module can have multiple named exports, which are imported by name inside braces. It can have one default export, imported without braces and assigned any local name. Both styles let us share code between modules.”
+
+## What happens when state changes?
+
+### Q: What happens when state changes in React?
+
+**A:** When we call a state setter such as `setCount`, React queues a state update and schedules a re-render. React calls the component again using the new state to produce a new UI description. It compares that result with the previous one, then commits only the necessary changes to the DOM. The browser paints the updated screen. The page is not reloaded from scratch.
+
+```text
+State setter called → React renders with new state → React commits needed DOM changes → browser paints
+```
+
+### Q: Does calling a state setter change the state variable immediately?
+
+**A:** No. A state variable is a snapshot for the current render. Calling its setter requests a future render; it does not change the value already captured by the current function or its event handler. The next render receives the updated state value.
+
+### Q: Does every state change update the whole DOM?
+
+**A:** No. React may call components to calculate the next UI, but during the commit it updates only the DOM parts that need to change. If the state setter receives a value equal to the current state, React may skip rendering work.
+
+### Q: What is a concise interview answer for “What happens when state changes?”
+
+**A:** “A state setter queues an update. React re-renders the affected component with the new state, compares the new UI description with the previous one, and commits the necessary DOM updates. The current render keeps its original state snapshot; the new value is available in the next render.”
+
+
+### 21-11-2026
+
+## React Fiber
+
+### Q: What is React Fiber?
+
+**A:** React Fiber is the internal reconciliation architecture introduced in React 16. It represents work on the React component tree as units called **fibers**. React uses this architecture to track component work, updates, and the relationship between parts of the tree while deciding what needs to change.
+
+### Q: Why was Fiber introduced?
+
+**A:** Fiber was designed to give React more control over rendering work. It lets React break rendering work into smaller units and schedule that work, which supports prioritizing important updates and, when appropriate, pausing and resuming render work. This helps React stay responsive during complex updates.
+
+### Q: Is Fiber the same as the Virtual DOM or the DOM?
+
+**A:** No. The DOM is the browser's actual page structure. React elements (often called the Virtual DOM informally) describe the UI. Fiber is React's internal data structure and reconciliation architecture for working through the component tree and updates. A renderer such as React DOM applies committed changes to the browser DOM.
+
+### Q: Does Fiber mean React renders on multiple threads?
+
+**A:** No. Fiber's scheduling and interruptible rendering model does not mean React automatically uses multiple JavaScript threads. JavaScript in a page usually runs on the main thread; React can yield between units of render work so the browser can handle other tasks. The commit phase applies the finished changes to the host environment.
+
+### Q: What is a concise interview answer for “What is React Fiber?”
+
+**A:** “React Fiber is React's reconciliation architecture, introduced in React 16. It models rendering as units of work and gives React a way to schedule and prioritize that work, including pausing and resuming render work when appropriate. It helps React manage updates responsively; it is not the browser DOM or a separate package.”
+
+## React reconciliation
+
+### Q: What is React's reconciliation algorithm?
+
+**A:** Reconciliation is the process React uses after a render to compare the new React element tree with the previous one and determine what needs to change. React uses those results to prepare the minimal necessary updates for the renderer to commit, instead of replacing the entire DOM tree each time.
+
+### Q: How does reconciliation match elements?
+
+**A:** React uses the elements' types, their positions in the tree, and keys to determine identity. If an element remains the same type in the same place, React can update its changed props and preserve its state. If the type changes, React generally replaces that part of the tree. For children rendered from a list, stable keys help React match each item when items move, are added, or are removed.
+
+### Q: What is the relationship between Fiber and reconciliation?
+
+**A:** Reconciliation is the work of figuring out how the rendered tree changed. Fiber is React's internal architecture for representing and scheduling that work. Fiber lets React manage the work in units; reconciliation determines which updates are needed.
+
+### Q: What is a concise interview answer for “What is reconciliation?”
+
+**A:** “Reconciliation is how React compares the UI description from the latest render with the previous one and determines the necessary updates. Element types and keys help React identify what can be reused, updated, or replaced; the renderer then commits the resulting changes.”
+
+### Q: What is the diffing algorithm in React?
+
+**A:** The **diffing algorithm** is the comparison step React uses to find differences between the UI tree from the previous render and the tree from the new render. React uses these differences to decide which parts can be reused, which need to be updated, and which need to be removed or created. The renderer then commits the required changes.
+
+For example, if a component returns `<h1>Hello</h1>` and then returns `<h1>Hi</h1>`, the element type is still `h1`, so React can reuse that DOM element and update its text. If the element type changes, React may replace that part of the tree. Stable keys help it match items in lists when their order changes.
+
+### Q: How is diffing different from reconciliation?
+
+**A:** Diffing means comparing the previous and next UI descriptions to spot changes. Reconciliation is the broader process of deciding how React should handle those changes—what to reuse, update, replace, or remove—before the renderer commits the result.
+
+### Q: Does React search for the mathematically smallest possible set of changes?
+
+**A:** React uses practical heuristics based on element types and keys to make comparisons efficient. Its exact diffing details are implementation details and may change, so application code should rely on documented behavior such as stable keys and component identity rather than internal algorithm specifics.
+
+### Q: What is a concise interview answer for “What is React's diffing algorithm?”
+
+**A:** “React's diffing algorithm compares the UI descriptions from two renders and identifies what changed. It uses element types and stable keys to determine what can be reused or needs to be replaced, and reconciliation uses that information to prepare the updates for the DOM.”
+
+## Virtual DOM
+
+### Q: What is the Virtual DOM in React?
+
+**A:** “Virtual DOM” is a common informal term for React's in-memory descriptions of the UI, represented by React elements and related internal data. These descriptions are JavaScript values; they are not the browser's actual DOM nodes. When a component renders, React gets a new UI description and uses reconciliation to decide which changes, if any, should be committed to the real DOM.
+
+### Q: How does the Virtual DOM relate to the real DOM?
+
+**A:** The real DOM is the browser's tree of page nodes. React elements describe what the UI should look like. React compares the latest description with the previous one, then React DOM applies the necessary changes to the browser DOM. A re-render does not automatically mean the whole real DOM is replaced.
+
+```text
+Component render → React element descriptions → reconciliation → React DOM commits needed changes
+```
+
+### Q: Is the Virtual DOM always faster than directly updating the DOM?
+
+**A:** Not automatically. React's main benefit is a declarative component model and a consistent way to calculate and coordinate UI updates. Performance depends on the application, the work components do, and the updates required; a comparison step by itself is not guaranteed to be faster than every direct DOM operation.
+
+### Q: What is a concise interview answer for “What is the Virtual DOM?”
+
+**A:** “The Virtual DOM is an informal name for React's in-memory UI descriptions. React uses the latest descriptions during reconciliation to determine the necessary changes, and React DOM commits those changes to the browser's real DOM. It doesn't mean React replaces the entire DOM on every render.”
+
+
+### 22-11-2026
+
+## Fetching data and rendering the UI
+
+### Q: What are two common approaches to loading data for a page?
+
+**A:** Two common patterns are:
+
+1. **Fetch data before showing the page content:** The application waits for required data, then renders the data-filled UI. This can be useful when the page cannot be meaningfully displayed without that data, but waiting may leave the user looking at a blank screen unless a loading state is shown.
+2. **Render a useful UI first, then fetch data:** The application quickly shows the page structure or a loading placeholder, starts the request, and updates the UI when data arrives. This provides immediate visual feedback, but the user may see loading or placeholder content while waiting.
+
+### Q: Which approach does React use?
+
+**A:** React does not mandate one data-fetching approach. In a client-rendered app, a common pattern is to render an initial loading state, fetch data after the component is added to the page (often with an Effect or a data-fetching library), save the result in state, and render again with the data. Frameworks can instead load or prefetch data before or during rendering, including on the server.
+
+```text
+Render loading UI → request data → store response → render UI with data
+```
+
+### Q: Why show the UI before the API response arrives?
+
+**A:** Showing a meaningful page structure, skeleton, or loading message gives the user immediate feedback instead of a blank screen. When the response arrives, state is updated and React renders the UI with the new data. The app should also handle loading, error, and empty-result states.
+
+### Q: Is “render first, fetch later” always faster or better?
+
+**A:** Not always. It can improve perceived responsiveness by showing something quickly, but it does not make the network request itself faster. If the page requires data before it can be useful, or if server rendering and prefetching are available, loading data earlier may be a better choice. Choose based on the page and its user experience.
+
+### Q: What is a concise interview answer for “How do you fetch and render API data in React?”
+
+**A:** “I render an initial loading state, start the data request using the app's data-fetching approach, and store the response in state or a cache. When the data arrives, React renders again with the results. I also handle loading, error, and empty states. React does not require every app to fetch only after rendering; frameworks can load or prefetch data earlier.”
+
+## `useEffect`
+
+### Q: What is `useEffect`?
+
+**A:** `useEffect` is a React Hook for synchronizing a component with something outside React, such as a network connection, browser event listener, timer, or third-party widget. It takes a setup callback and an optional dependency array. Call it at the top level of a function component or custom Hook.
+
+### Q: When does the `useEffect` callback run?
+
+**A:** React first renders the component and commits the UI update. Then it runs the Effect setup callback. When dependencies change, React runs the previous cleanup (if one was returned), then runs the setup with the new values. When the component is removed, React runs the final cleanup.
+
+### Q: What does the dependency array control?
+
+**A:**
+
+- `useEffect(callback)` with no array: setup runs after every commit.
+- `useEffect(callback, [])`: setup runs after the initial commit; cleanup runs when the component is removed. In development, Strict Mode can run an extra setup-and-cleanup cycle to help find bugs.
+- `useEffect(callback, [value])`: setup runs after the initial commit and again after commits where `value` changes.
+
+### Q: What happens to the two console messages in `src/components/Body.js`?
+
+**A:** On the initial render, `console.log("useEffect did not called")` executes while the `Body` function is rendering. After React commits the UI, the Effect callback executes `console.log("useEffect called")`. So the render log appears first, followed by the Effect log.
+
+Here is a small example of the same order:
+
+```jsx
+function Example() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    console.log("useEffect called");
+  }, []);
+
+  console.log("Body rendered");
+
+  return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
+}
+```
+
+**On the first display, the console shows:**
+
+```text
+Body rendered
+useEffect called
+```
+
+**After clicking the button, it shows:**
+
+```text
+Body rendered
+```
+
+The button changes state, so React calls the component again. The Effect does not run again because its dependency array is empty. In your `Body.js`, clicking **Filter** similarly changes `resList` and causes another render. The text `"useEffect did not called"` is only a message; it does not mean the Effect failed. `console.log("Body rendered")` is a clearer label. The example assumes the component is not wrapped in `StrictMode`, which can run an extra render and Effect setup/cleanup cycle in development.
+
+### Q: What is a cleanup function in `useEffect`?
+
+**A:** If an Effect starts something that needs to be stopped—such as a timer, subscription, or connection—the setup callback can return a cleanup function. React runs that cleanup before re-running the Effect with changed dependencies and when the component is removed.
+
+### Q: What is a concise interview answer for “How does `useEffect` work?”
+
+**A:** “`useEffect` runs a setup callback after React commits a render. Its dependency array controls when it runs again, and it can return cleanup logic for when dependencies change or the component unmounts. It is used to synchronize with external systems.”
+
+
 
