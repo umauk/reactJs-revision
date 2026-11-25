@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import RestaurantCard from "./RestaurantCard";
+import Shimmer from "./Shimmer";
 
 const Body = () => {
   const [resList, setResList] = useState([]);
   const [allRestaurants, setAllRestaurants] = useState([]);
+  const [searchText, setSearchText] = useState("");
+  console.log("Body Rendered");
 
   useEffect(() => {
     fetchData();
@@ -32,11 +35,22 @@ const Body = () => {
     setResList(filtered);
   };
 
+  if(allRestaurants.length === 0) {
+    return <Shimmer/>;
+  }
+
+  const searchRestaurants = () => {
+    const filtered = allRestaurants.filter(
+      (restaurant) => restaurant.info.name.toLowerCase().includes(searchText.toLowerCase())
+    );
+    setResList(filtered);
+  };
+
   return (
     <div className="body">
       <div className="search">
-        <input type="text" placeholder="Search..." />
-        <button>Search</button>
+        <input type="text" placeholder="Search..." value={searchText} onChange={(e) => setSearchText(e.target.value)} />
+        <button onClick={searchRestaurants}>Search</button>
         <button className="filter-btn" onClick={filteredRestaurants}>
           Filter
         </button>

@@ -710,4 +710,58 @@ The button changes state, so React calls the component again. The Effect does no
 **A:** “`useEffect` runs a setup callback after React commits a render. Its dependency array controls when it runs again, and it can return cleanup logic for when dependencies change or the component unmounts. It is used to synchronize with external systems.”
 
 
+### 23-11-2026
+
+## State variables and component renders
+
+### Q: Why use a state variable instead of a regular JavaScript variable in React?
+
+**A:** Use state when a value affects what the component displays and needs to survive between renders. A regular local variable is recreated whenever the component function runs, and changing it does not tell React to render again. A state setter asks React to render with the updated value.
+
+```jsx
+function Counter() {
+  let localCount = 0;
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <button onClick={() => { localCount += 1; }}>Local: {localCount}</button>
+      <button onClick={() => setCount(count + 1)}>State: {count}</button>
+    </>
+  );
+}
+```
+
+The local variable does not reliably update the UI: changing it does not trigger a render, and a later render starts it again at `0`. Updating `count` with `setCount` triggers a render that displays the new value.
+
+### Q: If `resList` is declared with `const`, how can its value change?
+
+**A:** `const` means the variable binding cannot be reassigned within one execution of the function. It does not mean React state can never change. Each time React renders `Body`, it calls the function again and creates a new `const` binding initialized with the latest state snapshot. React stores the state between calls; the setter requests a new render with the next value.
+
+```js
+const [resList, setResList] = useState([]);
+
+// Later, in an event handler or Effect:
+setResList(filtered);
+```
+
+The running render still sees its original `resList` snapshot. The next render sees `filtered` as the new `resList`.
+
+### Q: Why does `console.log("Body Rendered")` appear twice when two state setters run?
+
+**A:** In `Body.js`, the fetch callback calls `setAllRestaurants(restaurants)` and `setResList(restaurants)` one after the other. Your app uses `createRoot` and React 19, which automatically batches these updates. They are processed together and normally cause one re-render, not two. So the log generally appears once for the initial render and once after the fetch completes: **two times total**. Clicking **Filter** later updates `resList` and causes another render, so it logs again.
+
+```js
+setAllRestaurants(restaurants);
+setResList(restaurants);
+// Batched together: normally one follow-up render
+```
+
+This count assumes `<App />` is not wrapped in `StrictMode`. Strict Mode adds development-only render and Effect checks, which can make console logs appear extra times. `console.log("Body Rendered")` is also inside the component function, so it runs on every render—not only the first time the component mounts.
+
+### Q: What is a concise interview answer for “Why does React state cause a component to render again?”
+
+**A:** “A regular variable is local to one function call and changing it does not notify React. State is stored by React between renders. Calling its setter queues an update, and React calls the component again with a new state snapshot so the UI can reflect the change.”
+
+
 
