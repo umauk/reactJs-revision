@@ -4,9 +4,10 @@ import Shimmer from "./Shimmer";
 
 const Body = () => {
   const [resList, setResList] = useState([]);
-  const [allRestaurants, setAllRestaurants] = useState([]);
+  const [allRecipes, setAllRecipes] = useState([]);
   const [searchText, setSearchText] = useState("");
-  console.log("Body Rendered");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     fetchData();
@@ -14,34 +15,32 @@ const Body = () => {
 
   const fetchData = async () => {
     try {
-      const response = await fetch(
-        "https://www.swiggy.com/dapi/restaurants/list/v5?lat=12.9351929&lng=77.62448069999999&page_type=DESKTOP_WEB_LISTING"
-      );
+      const response = await fetch("https://dummyjson.com/recipes?limit=30");
+      if (!response.ok) throw new Error("Could not load recipes.");
       const json = await response.json();
-      const restaurants =
-        json.data.cards[4].card.card.gridElements.infoWithStyle.restaurants;
-
-      setAllRestaurants(restaurants);
-      setResList(restaurants);
+      setAllRecipes(json.recipes);
+      setResList(json.recipes);
     } catch (error) {
-      console.error("Failed to fetch restaurants:", error);
+      setError(error.message || "Could not load recipes.");
+    } finally {
+      setLoading(false);
     }
   };
 
   const filteredRestaurants = () => {
-    const filtered = allRestaurants.filter(
-      (restaurant) => restaurant.info.avgRating > 4.0
+    const filtered = allRecipes.filter(
+      (recipe) => recipe.rating > 4.7
     );
     setResList(filtered);
   };
 
-  if(allRestaurants.length === 0) {
-    return <Shimmer/>;
+  if (loading) {
+    return <div className="res-container"><Shimmer /></div>;
   }
 
   const searchRestaurants = () => {
-    const filtered = allRestaurants.filter(
-      (restaurant) => restaurant.info.name.toLowerCase().includes(searchText.toLowerCase())
+    const filtered = allRecipes.filter(
+      (recipe) => recipe.name.toLowerCase().includes(searchText.toLowerCase())
     );
     setResList(filtered);
   };
@@ -49,19 +48,21 @@ const Body = () => {
   return (
     <div className="body">
       <div className="search">
-        <input type="text" placeholder="Search..." value={searchText} onChange={(e) => setSearchText(e.target.value)} />
+        <input type="text" placeholder="Search recipes..." value={searchText} onChange={(e) => setSearchText(e.target.value)} />
         <button onClick={searchRestaurants}>Search</button>
         <button className="filter-btn" onClick={filteredRestaurants}>
-          Filter
+          Top rated
         </button>
       </div>
+      {error && <p role="alert">{error}</p>}
       <div className="res-container">
-        {resList.map((restaurant) => (
+        {resList.map((recipe) => (
           <RestaurantCard
-            key={restaurant.info.id}
-            restaurant={restaurant.info}
+            key={recipe.id}
+            recipe={recipe}
           />
         ))}
+        {!error && resList.length === 0 && <p>No recipes found. Try another search.</p>}
       </div>
     </div>
   );

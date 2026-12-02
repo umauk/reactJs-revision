@@ -1,19 +1,15 @@
-import { CDN_URL } from "../utils/constants";
+import { Link } from "react-router-dom";
 
-const RestaurantCard = ({ restaurant }) => {
-  const { name, cloudinaryImageId, cuisines, avgRating, costForTwo, areaName } =
-    restaurant;
-
-  return (
-    <div className="res-card">
-      <img src={CDN_URL + cloudinaryImageId} alt={name} />
-      <h2>{name}</h2>
-      <p>{cuisines.join(", ")}</p>
-      <p>Rating: {avgRating}</p>
-      <p>{costForTwo}</p>
-      <p>{areaName}</p>
-    </div>
-  );
-};
+const RestaurantCard = ({ recipe }) => (
+  <Link className="recipe-link" to={`/restaurant/${recipe.id}`}>
+    <article className="res-card">
+      <img src={recipe.image} alt={recipe.name} loading="lazy" />
+      <h2>{recipe.name}</h2>
+      <p>{recipe.cuisine} · {recipe.mealType?.join(", ")}</p>
+      <p>⭐ {recipe.rating} <span className="muted">({recipe.reviewCount} reviews)</span></p>
+      <p>⏱ {recipe.prepTimeMinutes + recipe.cookTimeMinutes} min · {recipe.difficulty}</p>
+    </article>
+  </Link>
+);
 
 export default RestaurantCard;
