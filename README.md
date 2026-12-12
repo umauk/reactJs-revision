@@ -765,3 +765,17 @@ This count assumes `<App />` is not wrapped in `StrictMode`. Strict Mode adds de
 
 
 
+
+
+linkdin interview questions:
+
+1.Rate yourself out of 10 in React.js, JavaScript, HTML, CSS, and Bootstrap.
+2.What are Semantic and Non-Semantic HTML elements? Give examples.
+3.What is the difference between Local Storage and Session Storage?
+4.Write code examples using useState and useRef in React.
+5.What are the different data types in JavaScript?
+6.What are Fragments in React, and why are they used?
+7.How do you integrate charts into a React application?
+8.Which version of React are you currently using?
+9.What is a Pure Component in React?
+10.What are Controlled and Uncontrolled Components in React?
